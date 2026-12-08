@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Token launch radar · sealed snapshot</p>
+    <h1>Which tokenless protocol<br>is worth farming <span>first?</span></h1>
+    <p class="sub">Every protocol in the snapshot that still records <b>no token</b> — wrapped and staked
+    products of traded tokens set aside — ranked by a risk-adjusted implied launch value, each with a
+    concrete farm plan: size, cost, cadence, exit rule. Protocols whose token already trades are
+    separated into their own tab, never mixed into the ranking.</p>
+  </div>
+  <div class="funnel" id="funnel" aria-label="Snapshot funnel"></div>
+</header>
+
+<section class="model" aria-label="Value model">
+  <strong>Implied value</strong>
+  <span class="formula">TVL &times; category multiple &times; launch-likelihood &times; maturity &times; 7d growth &times; chain breadth</span>
+  <span class="model-note">The multiple blends a category prior with the snapshot&rsquo;s own live-peer median
+  mcap/TVL. Maturity rewards 1&ndash;4 years tracked with no token recorded. Click any row to see its full breakdown.</span>
+</section>
+
+<nav class="tabs" aria-label="Views">
+  <button id="tab-board" class="tab active" type="button">Pre-token board</button>
+  <button id="tab-live" class="tab" type="button">Live tokens, set aside</button>
+  <span class="tab-note" id="tab-note"></span>
+</nav>
+
+<section class="controls" aria-label="Filters">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="category" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="minTvl" aria-label="Minimum TVL">
+    <option value="0">Any TVL</option>
+    <option value="10000000">TVL &ge; $10M</option>
+    <option value="50000000">TVL &ge; $50M (watchlist floor)</option>
+    <option value="100000000">TVL &ge; $100M</option>
+    <option value="500000000">TVL &ge; $500M</option>
+    <option value="1000000000">TVL &ge; $1B</option>
+  </select>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: rank (implied value)</option>
+    <option value="implied_value_usd">Sort: implied value</option>
+    <option value="tvl_usd">Sort: TVL</option>
+    <option value="score">Sort: farm score</option>
+    <option value="change_7d">Sort: 7d change</option>
+    <option value="age_days">Sort: age, no token</option>
+  </select>
+  <label class="check"><input id="watchlistOnly" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table id="board-table">
+    <thead><tr id="head-row"></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocols match those filters. Loosen the TVL floor or clear the search.</p>
+</main>
+
+<footer>
+  <p id="foot-source"></p>
+  <p>Method: a protocol is pre-token when the snapshot records no symbol, no CoinGecko id and no market cap.
+  Wrapped, staked, bridged, CEX and versioned products of traded tokens are excluded from the board
+  (watchlist protocols are always kept). Implied value is a ranking device, not a valuation promise:
+  no launch is guaranteed, and farm sizes are ceilings for money that can sit 8&ndash;12 weeks, not advice.
+  Farm score (0&ndash;100) blends size, category launch-likelihood, 7d momentum, age with no token, and chain breadth.</p>
+</footer>
+
+<div id="scrim" hidden></div>
+<aside id="detail" hidden aria-label="Protocol detail">
+  <button id="detail-close" type="button" aria-label="Close detail">&times;</button>
+  <div id="detail-body"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
